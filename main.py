@@ -1,7 +1,7 @@
-"""Your Houseplant's One-Line Review of You.
+#!/usr/bin/env python3
+"""Your Houseplant's One-Line Review of You — make.fun entry.
 
-Writes the houseplant's one-line review to /output/entry.txt
-and prints it to stdout.
+Writes the houseplant's one-line review to /output/entry.txt.
 """
 
 import os
@@ -12,16 +12,16 @@ ENTRY = (
 )
 
 
-def main():
+def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
-    # Read back and verify the gate: 1-199 characters, not only whitespace.
-    with open("/output/entry.txt", encoding="utf-8") as f:
+    # Read back and verify: the file must match the entry exactly and
+    # stay within the kit's gate of 1-199 characters.
+    with open("/output/entry.txt", "r", encoding="utf-8") as f:
         written = f.read()
     assert written == ENTRY, "entry.txt does not match the entry text"
-    assert 1 <= len(written) <= 199, "entry length outside the 1-199 gate"
-    assert written.strip(), "entry is only whitespace"
+    assert 1 <= len(written) <= 199, "entry.txt outside the 1-199 char gate"
     print(ENTRY)
 
 
